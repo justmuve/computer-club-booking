@@ -1,0 +1,68 @@
+@model Review
+@{
+    ViewData["Title"] = "Написать отзыв";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-star me-2"></i>Написать отзыв</h5>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Create" method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger small"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="ClubId" class="form-label fw-semibold">Клуб</label>
+                        <select asp-for="ClubId" asp-items="ViewBag.Clubs" class="form-select">
+                            <option value="">— Выберите клуб —</option>
+                        </select>
+                        <span asp-validation-for="ClubId" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Rating" class="form-label fw-semibold">Оценка</label>
+                        <div class="d-flex gap-2">
+                            @for (int i = 1; i <= 5; i++)
+                            {
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" asp-for="Rating"
+                                           value="@i" id="rating@i" />
+                                    <label class="form-check-label" for="rating@i">
+                                        <i class="bi bi-star-fill text-warning"></i> @i
+                                    </label>
+                                </div>
+                            }
+                        </div>
+                        <span asp-validation-for="Rating" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Comment" class="form-label fw-semibold">Комментарий</label>
+                        <textarea asp-for="Comment" class="form-control" rows="4"
+                                  placeholder="Поделитесь вашим опытом посещения клуба..."></textarea>
+                        <div class="form-text">Минимум 10 символов</div>
+                        <span asp-validation-for="Comment" class="text-danger small"></span>
+                    </div>
+
+                    <div class="alert alert-info small">
+                        <i class="bi bi-info-circle me-1"></i>
+                        Ваш отзыв будет опубликован после проверки модератором.
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-send me-1"></i>Отправить отзыв
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">Отмена</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScripts"); }
+}

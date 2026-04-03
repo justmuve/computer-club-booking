@@ -1,0 +1,29 @@
+## .NET / ASP.NET Core
+**/bin/
+**/obj/
+*.user
+*.suo
+.vs/
+
+## Build output
+**/publish/
+**/artifacts/
+
+## NuGet
+*.nupkg
+*.snupkg
+
+## Secrets & local config
+**/appsettings.Local.json
+**/*.pfx
+**/*.p12
+
+## Rider / JetBrains
+.idea/
+
+## VS Code
+.vscode/
+
+## OS
+.DS_Store
+Thumbs.db

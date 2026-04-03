@@ -1,0 +1,84 @@
+html {
+    font-size: 15px;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #f5f7fa;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+/* Cards */
+.card {
+    border-radius: 12px;
+}
+
+.card-header {
+    border-radius: 12px 12px 0 0 !important;
+}
+
+/* Club card hover */
+.club-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.club-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12) !important;
+}
+
+/* Navbar */
+.navbar-dark.bg-primary {
+    background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%) !important;
+}
+
+/* Tables */
+.table > tbody > tr:hover {
+    background-color: rgba(13, 110, 253, 0.05);
+}
+
+/* Breadcrumb */
+.breadcrumb {
+    font-size: 0.875rem;
+}
+
+/* Form controls */
+.form-control:focus,
+.form-select:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+/* Badges */
+.badge {
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+
+/* Footer */
+footer {
+    margin-top: auto;
+}
+
+/* Alert dismissible */
+.alert {
+    border-radius: 10px;
+}
+
+/* Stat cards on home page */
+.stat-card .display-5 {
+    font-size: 2.5rem;
+}
+
+/* Input group icons */
+.input-group-text {
+    background-color: #f0f4ff;
+    border-color: #dee2e6;
+    color: #0d6efd;
+}

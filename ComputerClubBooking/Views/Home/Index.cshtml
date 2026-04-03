@@ -1,0 +1,104 @@
+@model IEnumerable<Club>
+@{
+    ViewData["Title"] = "Главная";
+}
+
+<!-- Hero -->
+<div class="hero-section rounded-4 p-5 mb-5 text-white text-center" style="background: linear-gradient(135deg, #0d6efd 0%, #6610f2 100%);">
+    <h1 class="display-4 fw-bold mb-3"><i class="bi bi-pc-display me-3"></i>ClubNet</h1>
+    <p class="lead mb-4">Лучшая сеть компьютерных клубов. Бронируй место онлайн — без очередей!</p>
+    <a asp-controller="Clubs" asp-action="Index" class="btn btn-light btn-lg me-3">
+        <i class="bi bi-building me-2"></i>Выбрать клуб
+    </a>
+    @if (!User.Identity!.IsAuthenticated)
+    {
+        <a asp-controller="Account" asp-action="Register" class="btn btn-outline-light btn-lg">
+            <i class="bi bi-person-plus me-2"></i>Зарегистрироваться
+        </a>
+    }
+    else
+    {
+        <a asp-controller="Bookings" asp-action="Create" class="btn btn-outline-light btn-lg">
+            <i class="bi bi-calendar-plus me-2"></i>Забронировать
+        </a>
+    }
+</div>
+
+<!-- Статистика -->
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm text-center h-100">
+            <div class="card-body py-4">
+                <div class="display-5 fw-bold text-primary">@ViewBag.TotalClubs</div>
+                <p class="text-muted mb-0"><i class="bi bi-building me-1"></i>Клубов</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm text-center h-100">
+            <div class="card-body py-4">
+                <div class="display-5 fw-bold text-success">@ViewBag.TotalComputers</div>
+                <p class="text-muted mb-0"><i class="bi bi-pc-display me-1"></i>Компьютеров</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm text-center h-100">
+            <div class="card-body py-4">
+                <div class="display-5 fw-bold text-warning">@ViewBag.TotalBookings</div>
+                <p class="text-muted mb-0"><i class="bi bi-calendar-check me-1"></i>Бронирований</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Наши клубы -->
+<h2 class="mb-4 fw-bold">Наши клубы</h2>
+<div class="row g-4 mb-4">
+    @foreach (var club in Model)
+    {
+        var avgRating = club.Reviews.Any() ? club.Reviews.Average(r => r.Rating) : 0;
+        var availableCount = club.Computers.Count(c => c.IsAvailable);
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm border-0 club-card">
+                <div class="card-header bg-primary text-white py-3">
+                    <h5 class="mb-0 fw-bold"><i class="bi bi-building me-2"></i>@club.Name</h5>
+                    <small><i class="bi bi-geo-alt me-1"></i>@club.City</small>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted small"><i class="bi bi-map me-1"></i>@club.Address</p>
+                    @if (club.Description != null)
+                    {
+                        <p class="small">@club.Description</p>
+                    }
+                    <div class="d-flex justify-content-between small text-muted mt-2">
+                        <span><i class="bi bi-clock me-1"></i>@club.OpenTime.ToString("HH:mm") – @club.CloseTime.ToString("HH:mm")</span>
+                        <span><i class="bi bi-pc-display me-1"></i>@availableCount мест</span>
+                    </div>
+                    @if (avgRating > 0)
+                    {
+                        <div class="mt-2">
+                            @for (int i = 1; i <= 5; i++)
+                            {
+                                <i class="bi @(i <= Math.Round(avgRating) ? "bi-star-fill text-warning" : "bi-star text-muted")"></i>
+                            }
+                            <small class="text-muted ms-1">@avgRating.ToString("0.0") (@club.Reviews.Count)</small>
+                        </div>
+                    }
+                </div>
+                <div class="card-footer bg-transparent d-flex gap-2">
+                    <a asp-controller="Clubs" asp-action="Details" asp-route-id="@club.Id"
+                       class="btn btn-outline-primary btn-sm flex-grow-1">Подробнее</a>
+                    <a asp-controller="Bookings" asp-action="Create" asp-route-computerId=""
+                       class="btn btn-primary btn-sm flex-grow-1">Забронировать</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<div class="text-center">
+    <a asp-controller="Clubs" asp-action="Index" class="btn btn-outline-primary">
+        <i class="bi bi-arrow-right me-1"></i>Все клубы
+    </a>
+</div>

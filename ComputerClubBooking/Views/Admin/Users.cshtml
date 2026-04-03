@@ -1,0 +1,60 @@
+@model IEnumerable<ComputerClubBooking.Models.ApplicationUser>
+@{
+    ViewData["Title"] = "Управление пользователями";
+    var userRoles = ViewBag.UserRoles as Dictionary<string, IList<string>>;
+    var allRoles = ViewBag.Roles as List<string> ?? new List<string>();
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0"><i class="bi bi-people me-2"></i>Пользователи системы</h2>
+    <span class="badge bg-secondary fs-6">Всего: @Model.Count()</span>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>ФИО</th>
+                <th>Email</th>
+                <th>Телефон</th>
+                <th>Город</th>
+                <th>Текущая роль</th>
+                <th>Изменить роль</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model)
+            {
+                var roles = userRoles?.GetValueOrDefault(user.Id) ?? new List<string>();
+                var currentRole = roles.FirstOrDefault() ?? "—";
+                <tr>
+                    <td><strong>@user.FullName</strong></td>
+                    <td>@user.Email</td>
+                    <td>@(user.PhoneNumber ?? "—")</td>
+                    <td>@(user.City ?? "—")</td>
+                    <td>
+                        <span class="badge @(currentRole == "Администратор" ? "bg-danger" :
+                                             currentRole == "Менеджер" ? "bg-warning text-dark" :
+                                             "bg-primary")">
+                            @currentRole
+                        </span>
+                    </td>
+                    <td>
+                        <form asp-action="ChangeRole" method="post" class="d-flex gap-2">
+                            <input type="hidden" name="userId" value="@user.Id" />
+                            <select name="newRole" class="form-select form-select-sm" style="width:auto">
+                                @foreach (var role in allRoles)
+                                {
+                                    <option value="@role" selected="@(role == currentRole ? "selected" : null)">@role</option>
+                                }
+                            </select>
+                            <button type="submit" class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-check2"></i>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
