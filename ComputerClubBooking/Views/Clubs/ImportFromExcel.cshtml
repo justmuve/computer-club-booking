@@ -1,0 +1,53 @@
+@{
+    ViewData["Title"] = "Импорт клубов из Excel";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <nav aria-label="breadcrumb" class="mb-3">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-action="Index">Клубы</a></li>
+                <li class="breadcrumb-item active">Импорт из Excel</li>
+            </ol>
+        </nav>
+        <div class="card shadow-sm border-0">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-upload me-2"></i>Импорт клубов из Excel</h5>
+            </div>
+            <div class="card-body p-4">
+                <div asp-validation-summary="All" class="alert alert-danger small"></div>
+
+                <div class="alert alert-info small">
+                    <h6 class="fw-bold"><i class="bi bi-info-circle me-1"></i>Формат файла</h6>
+                    <p class="mb-1">Файл Excel (.xlsx) должен содержать следующие столбцы:</p>
+                    <ol class="mb-0">
+                        <li>ID (игнорируется)</li>
+                        <li>Название <span class="text-danger">*</span></li>
+                        <li>Город <span class="text-danger">*</span></li>
+                        <li>Адрес <span class="text-danger">*</span></li>
+                        <li>Телефон</li>
+                        <li>Email</li>
+                        <li>Время открытия (HH:mm)</li>
+                        <li>Время закрытия (HH:mm)</li>
+                    </ol>
+                </div>
+
+                <form asp-action="ImportFromExcel" method="post" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Файл Excel (.xlsx)</label>
+                        <input type="file" name="file" accept=".xlsx" class="form-control" required />
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-upload me-1"></i>Загрузить
+                        </button>
+                        <a asp-action="ExportToExcel" class="btn btn-outline-success">
+                            <i class="bi bi-download me-1"></i>Скачать шаблон
+                        </a>
+                        <a asp-action="Index" class="btn btn-outline-secondary">Отмена</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

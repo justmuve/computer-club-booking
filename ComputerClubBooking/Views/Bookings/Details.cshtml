@@ -1,0 +1,88 @@
+@model Booking
+@{
+    ViewData["Title"] = $"Бронирование #{Model.Id}";
+    string GetStatusBadge(BookingStatus s) => s switch {
+        BookingStatus.Pending => "bg-warning text-dark",
+        BookingStatus.Active => "bg-success",
+        BookingStatus.Completed => "bg-secondary",
+        BookingStatus.Cancelled => "bg-danger",
+        _ => "bg-secondary"
+    };
+    string GetStatusName(BookingStatus s) => s switch {
+        BookingStatus.Pending => "Ожидание",
+        BookingStatus.Active => "Активно",
+        BookingStatus.Completed => "Завершено",
+        BookingStatus.Cancelled => "Отменено",
+        _ => "—"
+    };
+    var isManager = User.IsInRole("Администратор") || User.IsInRole("Менеджер");
+}
+
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        @if (isManager)
+        {
+            <li class="breadcrumb-item"><a asp-action="Index">Бронирования</a></li>
+        }
+        else
+        {
+            <li class="breadcrumb-item"><a asp-action="MyBookings">Мои бронирования</a></li>
+        }
+        <li class="breadcrumb-item active">Бронирование #@Model.Id</li>
+    </ol>
+</nav>
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-sm border-0">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0 fw-bold">Бронирование #@Model.Id</h5>
+                <span class="badge @GetStatusBadge(Model.Status) fs-6">@GetStatusName(Model.Status)</span>
+            </div>
+            <div class="card-body p-4">
+                <dl class="row">
+                    @if (isManager)
+                    {
+                        <dt class="col-sm-4">Пользователь</dt>
+                        <dd class="col-sm-8">@Model.User?.FullName (@Model.User?.Email)</dd>
+                    }
+                    <dt class="col-sm-4">Клуб</dt>
+                    <dd class="col-sm-8">@Model.Computer?.Club?.Name</dd>
+                    <dt class="col-sm-4">Компьютер</dt>
+                    <dd class="col-sm-8">@Model.Computer?.Name (№@Model.Computer?.Number)</dd>
+                    <dt class="col-sm-4">Тариф</dt>
+                    <dd class="col-sm-8">@Model.Tariff?.Name</dd>
+                    <dt class="col-sm-4">Начало</dt>
+                    <dd class="col-sm-8">@Model.StartTime.ToString("dd.MM.yyyy HH:mm")</dd>
+                    <dt class="col-sm-4">Окончание</dt>
+                    <dd class="col-sm-8">@Model.EndTime.ToString("dd.MM.yyyy HH:mm")</dd>
+                    <dt class="col-sm-4">Продолжительность</dt>
+                    <dd class="col-sm-8">@Model.DurationHours.ToString("0.0") ч.</dd>
+                    <dt class="col-sm-4">Итоговая стоимость</dt>
+                    <dd class="col-sm-8 fw-bold text-primary fs-5">@Model.TotalCost.ToString("0") ₽</dd>
+                    @if (Model.Notes != null)
+                    {
+                        <dt class="col-sm-4">Примечания</dt>
+                        <dd class="col-sm-8">@Model.Notes</dd>
+                    }
+                    <dt class="col-sm-4">Создано</dt>
+                    <dd class="col-sm-8 text-muted">@Model.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</dd>
+                </dl>
+            </div>
+            <div class="card-footer bg-transparent d-flex gap-2">
+                @if (Model.Status == BookingStatus.Pending)
+                {
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-warning">
+                        <i class="bi bi-pencil me-1"></i>Изменить
+                    </a>
+                    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger">
+                        <i class="bi bi-x me-1"></i>@(isManager ? "Удалить" : "Отменить")
+                    </a>
+                }
+                <a asp-action="@(isManager ? "Index" : "MyBookings")" class="btn btn-outline-secondary ms-auto">
+                    Назад
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

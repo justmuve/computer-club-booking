@@ -1,0 +1,35 @@
+@model Review
+@{
+    ViewData["Title"] = "Удалить отзыв";
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-danger">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0"><i class="bi bi-exclamation-triangle me-2"></i>Удалить отзыв?</h5>
+            </div>
+            <div class="card-body p-4">
+                <dl class="row">
+                    <dt class="col-sm-4">Пользователь</dt><dd class="col-sm-8">@Model.User?.FullName</dd>
+                    <dt class="col-sm-4">Клуб</dt><dd class="col-sm-8">@Model.Club?.Name</dd>
+                    <dt class="col-sm-4">Оценка</dt>
+                    <dd class="col-sm-8">
+                        @for (int i = 1; i <= 5; i++)
+                        {
+                            <i class="bi @(i <= Model.Rating ? "bi-star-fill text-warning" : "bi-star text-muted")"></i>
+                        }
+                    </dd>
+                    <dt class="col-sm-4">Комментарий</dt><dd class="col-sm-8 text-muted">@Model.Comment</dd>
+                </dl>
+                <form asp-action="Delete" method="post" class="d-flex gap-2">
+                    <input type="hidden" asp-for="Id" />
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash me-1"></i>Удалить
+                    </button>
+                    <a asp-action="Moderation" class="btn btn-outline-secondary">Отмена</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,71 @@
+@model IEnumerable<Tariff>
+@{
+    ViewData["Title"] = "Тарифы";
+    string GetTypeName(TariffType t) => t switch {
+        TariffType.Day => "Дневной",
+        TariffType.Night => "Ночной",
+        TariffType.Weekend => "Выходной",
+        _ => "—"
+    };
+    string GetTypeBadge(TariffType t) => t switch {
+        TariffType.Day => "bg-warning text-dark",
+        TariffType.Night => "bg-dark",
+        TariffType.Weekend => "bg-info text-dark",
+        _ => "bg-secondary"
+    };
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0"><i class="bi bi-tag me-2"></i>Тарифы</h2>
+    @if (User.IsInRole("Администратор") || User.IsInRole("Менеджер"))
+    {
+        <a asp-action="Create" class="btn btn-success btn-sm">
+            <i class="bi bi-plus-lg me-1"></i>Добавить тариф
+        </a>
+    }
+</div>
+
+<div class="row g-4">
+    @foreach (var tariff in Model)
+    {
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 shadow-sm border-0 @(!tariff.IsActive ? "opacity-50" : "")">
+                <div class="card-header text-center py-3">
+                    <span class="badge @GetTypeBadge(tariff.TariffType) mb-2">@GetTypeName(tariff.TariffType)</span>
+                    <h5 class="mb-0 fw-bold">@tariff.Name</h5>
+                </div>
+                <div class="card-body text-center">
+                    <div class="display-6 fw-bold text-primary mb-1">@tariff.HourlyRate.ToString("0")</div>
+                    <p class="text-muted small">руб./час</p>
+                    @if (tariff.Description != null)
+                    {
+                        <p class="small text-muted">@tariff.Description</p>
+                    }
+                    <div class="small text-muted">
+                        <i class="bi bi-clock me-1"></i>@tariff.MinHours — @tariff.MaxHours часов
+                    </div>
+                </div>
+                <div class="card-footer bg-transparent">
+                    @if (!tariff.IsActive)
+                    {
+                        <span class="badge bg-secondary w-100">Неактивен</span>
+                    }
+                    else if (User.IsInRole("Администратор") || User.IsInRole("Менеджер"))
+                    {
+                        <div class="d-flex gap-1">
+                            <a asp-action="Edit" asp-route-id="@tariff.Id" class="btn btn-outline-warning btn-sm flex-grow-1">
+                                <i class="bi bi-pencil me-1"></i>Изменить
+                            </a>
+                            @if (User.IsInRole("Администратор"))
+                            {
+                                <a asp-action="Delete" asp-route-id="@tariff.Id" class="btn btn-outline-danger btn-sm">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>

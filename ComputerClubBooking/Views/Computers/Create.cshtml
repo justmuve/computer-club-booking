@@ -1,0 +1,80 @@
+@model Computer
+@{
+    ViewData["Title"] = "Добавить компьютер";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <nav aria-label="breadcrumb" class="mb-3">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-action="Index">Компьютеры</a></li>
+                <li class="breadcrumb-item active">Добавить</li>
+            </ol>
+        </nav>
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="bi bi-plus-lg me-2"></i>Добавить компьютер</h5>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Create" method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger small"></div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="ClubId" class="form-label fw-semibold"></label>
+                            <select asp-for="ClubId" asp-items="ViewBag.Clubs" class="form-select">
+                                <option value="">— Выберите клуб —</option>
+                            </select>
+                            <span asp-validation-for="ClubId" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-3">
+                            <label asp-for="Number" class="form-label fw-semibold"></label>
+                            <input asp-for="Number" class="form-control" type="number" min="1" />
+                            <span asp-validation-for="Number" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-3">
+                            <label asp-for="ComputerType" class="form-label fw-semibold"></label>
+                            <select asp-for="ComputerType" class="form-select">
+                                <option value="0">Стандартный</option>
+                                <option value="1">Игровой</option>
+                                <option value="2">VIP</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-8">
+                            <label asp-for="Name" class="form-label fw-semibold"></label>
+                            <input asp-for="Name" class="form-control" placeholder="Место №1" />
+                            <span asp-validation-for="Name" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="HourlyRate" class="form-label fw-semibold"></label>
+                            <div class="input-group">
+                                <input asp-for="HourlyRate" class="form-control" type="number" min="1" step="0.01" />
+                                <span class="input-group-text">₽/ч</span>
+                            </div>
+                            <span asp-validation-for="HourlyRate" class="text-danger small"></span>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Description" class="form-label fw-semibold"></label>
+                        <input asp-for="Description" class="form-control" placeholder="Intel Core i9, 32GB RAM, RTX 4090" />
+                    </div>
+                    <div class="mb-4 form-check">
+                        <input asp-for="IsAvailable" class="form-check-input" checked />
+                        <label asp-for="IsAvailable" class="form-check-label fw-semibold"></label>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-save me-1"></i>Сохранить
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">Отмена</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScripts"); }
+}

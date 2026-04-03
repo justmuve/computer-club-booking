@@ -1,0 +1,38 @@
+@model Club
+@{
+    ViewData["Title"] = "Удалить клуб";
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-danger">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0"><i class="bi bi-exclamation-triangle me-2"></i>Подтверждение удаления</h5>
+            </div>
+            <div class="card-body p-4">
+                <p class="text-danger fw-bold">Вы действительно хотите удалить этот клуб?</p>
+                <dl class="row">
+                    <dt class="col-sm-4">Название</dt>
+                    <dd class="col-sm-8">@Model.Name</dd>
+                    <dt class="col-sm-4">Город</dt>
+                    <dd class="col-sm-8">@Model.City</dd>
+                    <dt class="col-sm-4">Адрес</dt>
+                    <dd class="col-sm-8">@Model.Address</dd>
+                    <dt class="col-sm-4">Компьютеров</dt>
+                    <dd class="col-sm-8">@Model.Computers.Count</dd>
+                </dl>
+                <div class="alert alert-warning small">
+                    <i class="bi bi-exclamation-triangle me-1"></i>
+                    Все компьютеры клуба также будут удалены. Это действие необратимо.
+                </div>
+                <form asp-action="Delete" method="post" class="d-flex gap-2">
+                    <input type="hidden" asp-for="Id" />
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash me-1"></i>Удалить
+                    </button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">Отмена</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
